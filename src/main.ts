@@ -3,6 +3,10 @@ import "dotenv/config"
 
 console.log("ciao")
 
+// -----------------------------------------------
+// COLLEGAMENTO DB
+// -----------------------------------------------
+
 const mongoUri = process.env.MONGO_URI
 const dbName = process.env.MONGO_DB_NAME
 
@@ -13,8 +17,18 @@ const mongoClient = new MongoClient(mongoUri)
 
 const dbFoodDelivery = mongoClient.db(dbName)
 
-//console.log(await dbFoodDelivery.command({ ping: 1 }))
+const filter = {
+  'cucina': 'pizza'
+};
+const maxTimeMS = 60000;
+
+const ristorantiPizza = await dbFoodDelivery.collection("ristoranti").find(
+	filter, { maxTimeMS: maxTimeMS, projection: { nome: 1, _id: 0 }, sort: {nome: -1} }
+).toArray()
+
+console.log(ristorantiPizza)
+
+// console.log(await dbFoodDelivery.command({ ping: 1 }))
 
 const countRistoranti = await dbFoodDelivery.collection("ristoranti").countDocuments()
 console.log(countRistoranti)
-
