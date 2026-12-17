@@ -2,19 +2,27 @@
   "name": "mongo-node-buzzi",
   "version": "1.0.0",
   "description": "",
+  "homepage": "https://github.com/buzzi-fsda1-coursework/mongo-node-buzzi#readme",
+  "bugs": {
+    "url": "https://github.com/buzzi-fsda1-coursework/mongo-node-buzzi/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/buzzi-fsda1-coursework/mongo-node-buzzi.git"
+  },
   "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "npx tsx src/main.ts"
   },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.1"
+  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "mongodb": "^7.10.1"
   }
 }

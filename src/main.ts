@@ -32,3 +32,21 @@ console.log(ristorantiPizza)
 
 const countRistoranti = await dbFoodDelivery.collection("ristoranti").countDocuments()
 console.log(countRistoranti)
+
+const ordiniRistorantiInfo = await dbFoodDelivery.collection("ordini").aggregate(
+[
+	{
+		"$limit": 5
+	},
+  {
+    "$lookup": {
+        from: "ristoranti",
+        localField: "ristoranteId",
+        foreignField: "_id",
+        as: "ristoranteInfo"
+      }
+  }
+]
+).toArray();
+
+console.log(ordiniRistorantiInfo)
